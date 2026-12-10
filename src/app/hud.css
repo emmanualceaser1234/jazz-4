@@ -45,7 +45,7 @@
   font: 600 10px var(--f-mono);
   padding: 4px 7px;
   border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgb(var(--fg) / 0.28);
   letter-spacing: 0.05em;
   transition: background 0.3s, color 0.3s, border-color 0.3s;
 }
@@ -75,8 +75,8 @@
   transition: background 0.3s, border-color 0.3s;
 }
 .hud-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--wash-2);
+  border-color: rgb(var(--fg) / 0.2);
 }
 .hud-lang [lang="ar"],
 .hud-lang:lang(ar) {
@@ -145,7 +145,7 @@
   overflow: auto;
   border-radius: 22px;
   padding: 14px;
-  background: rgba(14, 10, 22, 0.78);
+  background: rgb(253 251 248 / 0.96);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px) scale(0.97);
@@ -200,7 +200,7 @@
   transition: background 0.25s, padding 0.4s var(--ease-out), color 0.3s;
 }
 .menu-list button:hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--fg) / 0.07);
   padding-inline-start: 16px;
 }
 .menu-list .is-active {
@@ -215,7 +215,7 @@
   margin-inline-start: auto;
   width: 14px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--fg) / 0.3);
   transition: width 0.4s var(--ease-out), background 0.3s;
 }
 .menu-list button:hover .menu-line,
@@ -272,7 +272,7 @@
   top: 9px;
   width: 1px;
   height: 8px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgb(var(--fg) / 0.3);
 }
 .ruler-major {
   top: 3px;
@@ -285,7 +285,7 @@
   content: "";
   width: 1.5px;
   height: 16px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--fg) / 0.7);
   transition: height 0.3s, background 0.3s;
 }
 .ruler-major:hover::before,
@@ -392,7 +392,7 @@
   pointer-events: auto;
 }
 .hud-hint:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--wash-2);
 }
 [dir="rtl"] .hud-hint {
   font-family: var(--font-ar), sans-serif;
@@ -496,7 +496,7 @@
     display: block;
     width: 100%;
     height: 2px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--fg) / 0.08);
   }
   .ruler-bar span {
     display: block;

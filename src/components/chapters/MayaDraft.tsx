@@ -59,7 +59,7 @@ function DraftDemo() {
           <Portrait who="a" className="mini-portrait" />
           {d.to}
         </span>
-        <div className="seg" role="tablist" style={{ "--seg-i": view } as CSSProperties} data-no-swipe>
+        <div className="seg" role="tablist" style={{ "--seg-i": view } as CSSProperties}>
           <span className="seg-thumb" aria-hidden />
           {d.tabs.map((t, i) => (
             <button key={t} type="button" role="tab" aria-selected={view === i} onClick={() => pick(i)}>
@@ -104,7 +104,7 @@ function DraftDemo() {
           {phase < 2 ? d.reviewing : d.reviewed}
           {phase === 1 && <span className="dots" aria-hidden><i /><i /><i /></span>}
         </span>
-        <div className="draft-actions" data-no-swipe>
+        <div className="draft-actions">
           <Button size="sm" variant="ghost" onClick={() => decide(false)}>
             {d.keep}
           </Button>

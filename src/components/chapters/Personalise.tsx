@@ -41,7 +41,7 @@ function PersonaliseInner() {
           <p className="body hide-short" data-anim="up" data-d="0.05">
             {p.body}
           </p>
-          <div className="glass-card settings" data-anim="up" data-d="0.1" data-no-swipe>
+          <div className="glass-card settings" data-anim="up" data-d="0.1">
             <p className="set-label">{p.appearance}</p>
             <div className="seg seg-3" role="radiogroup" aria-label={p.appearance} style={{ "--seg-i": mode } as CSSProperties}>
               <span className="seg-thumb" aria-hidden />

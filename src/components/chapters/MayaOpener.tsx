@@ -59,7 +59,7 @@ function OpenerDemo() {
   const sheetOpen = step >= 1 && step < 6;
 
   return (
-    <div className="opener" data-no-swipe>
+    <div className="opener">
       <Phone className="opener-phone">
         <div className="chat-head">
           <span className="chat-back" aria-hidden>

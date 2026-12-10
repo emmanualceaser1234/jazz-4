@@ -42,18 +42,22 @@ export interface ChapterMeta {
   accent: string;
 }
 
+/*
+ * Light CMYK theme: each chapter is a soft wash of process cyan, magenta or yellow (or a blend),
+ * with a deep ink of the same family as its accent so emphasis stays readable on the light ground.
+ */
 export const CHAPTERS: ChapterMeta[] = [
-  { id: "hero", palette: ["#12081a", "#3d1033", "#ff5c8a"], accent: "#ff7aa2" },
-  { id: "maya", palette: ["#0a0820", "#2a1670", "#8b5cf6"], accent: "#b69cff" },
-  { id: "draft", palette: ["#080b1f", "#18306e", "#4fb8ff"], accent: "#8fd8ff" },
-  { id: "everyone", palette: ["#110a20", "#3a176a", "#e879f9"], accent: "#f0a6ff" },
-  { id: "how", palette: ["#071315", "#0f3d3c", "#2dd4bf"], accent: "#6ee7d2" },
-  { id: "discover", palette: ["#16070d", "#541330", "#ff5470"], accent: "#ff8197" },
-  { id: "nearby", palette: ["#060e1a", "#0c2c4d", "#38bdf8"], accent: "#7dd3fc" },
-  { id: "chat", palette: ["#140c06", "#4d2c0c", "#f5a524"], accent: "#ffc966" },
-  { id: "safety", palette: ["#06120d", "#123d2a", "#4ade80"], accent: "#86efac" },
-  { id: "personalise", palette: ["#0e0b16", "#2b2346", "#a5b4fc"], accent: "#c7d2fe" },
-  { id: "outro", palette: ["#150912", "#4a1235", "#ff7a59"], accent: "#ffa385" },
+  { id: "hero", palette: ["#fdf7f3", "#ffd3e8", "#8fdcff"], accent: "#e0007a" }, // magenta + cyan
+  { id: "maya", palette: ["#f8f5ff", "#e4d8ff", "#ffb8df"], accent: "#7b3ff2" }, // violet (C+M)
+  { id: "draft", palette: ["#f2faff", "#c4ecff", "#e0d2ff"], accent: "#0086c3" }, // cyan
+  { id: "everyone", palette: ["#fffaf0", "#ffeeaa", "#ffc0e0"], accent: "#d6007a" }, // yellow + magenta
+  { id: "how", palette: ["#f1fcfa", "#c2f1e8", "#fff09a"], accent: "#00907c" }, // cyan-green + yellow
+  { id: "discover", palette: ["#fff5f8", "#ffcadf", "#ffe58f"], accent: "#e0004f" }, // magenta + yellow
+  { id: "nearby", palette: ["#f0f8ff", "#c0e6ff", "#bff3df"], accent: "#0072c6" }, // cyan
+  { id: "chat", palette: ["#fffbea", "#ffec94", "#ffbf9e"], accent: "#d44f00" }, // yellow + red (M+Y)
+  { id: "safety", palette: ["#f1fbf5", "#c4f0d5", "#aee8ff"], accent: "#00924f" }, // green (C+Y)
+  { id: "personalise", palette: ["#f6f5ff", "#d9d9ff", "#bdeeff"], accent: "#4c47d6" }, // blue-violet
+  { id: "outro", palette: ["#fdf6fa", "#ffcde6", "#fff09a"], accent: "#e0007a" }, // magenta + yellow
 ];
 
 export const CHAPTER_COUNT = CHAPTERS.length;

@@ -22,7 +22,9 @@ export function Loader({ onReveal, onDone }: { onReveal: () => void; onDone: () 
     let v = 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
     (document.fonts?.ready ?? Promise.resolve()).then(() => (fontsReady = true));
-    const minEnd = performance.now() + (reduced ? 300 : 1900);
+    // A brief brand moment, not a wait: fonts gate the finish, but never for more than 2.5s.
+    const minEnd = performance.now() + (reduced ? 150 : 600);
+    const fontDeadline = performance.now() + 2500;
 
     const ctx = gsap.context(() => {
       gsap.from(".ld-word .ci", { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.07, delay: 0.1 });
@@ -32,27 +34,27 @@ export function Loader({ onReveal, onDone }: { onReveal: () => void; onDone: () 
     const finish = () => {
       if (cancelled) return;
       const tl = gsap.timeline({ onComplete: () => { setGone(true); cbs.current.onDone(); } });
-      tl.to(root.current!.querySelectorAll(".ld-word .ci"), { yPercent: -110, duration: 0.7, ease: "power3.in", stagger: 0.05 }, 0.25)
-        .to(root.current!.querySelectorAll(".ld-fade, .ld-count"), { autoAlpha: 0, y: -20, duration: 0.5, ease: "power2.in" }, 0.25)
-        .to(root.current!.querySelector(".ld-orb"), { scale: 0, duration: 0.6, ease: "back.in(2)" }, 0.3)
-        .add(() => cbs.current.onReveal(), 0.75)
-        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.05, ease: "expo.inOut" }, 0.7);
+      tl.to(root.current!.querySelectorAll(".ld-word .ci"), { yPercent: -110, duration: 0.5, ease: "power3.in", stagger: 0.04 }, 0)
+        .to(root.current!.querySelectorAll(".ld-fade, .ld-count"), { autoAlpha: 0, y: -20, duration: 0.4, ease: "power2.in" }, 0)
+        .to(root.current!.querySelector(".ld-orb"), { scale: 0, duration: 0.45, ease: "back.in(2)" }, 0.05)
+        .add(() => cbs.current.onReveal(), 0.3)
+        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "expo.inOut" }, 0.28);
     };
 
     const step = () => {
       if (cancelled) return;
-      const cap = fontsReady ? 100 : 86;
+      const cap = fontsReady || performance.now() > fontDeadline ? 100 : 86;
       const remaining = Math.max(0, minEnd - performance.now());
-      const inc = remaining > 0 ? 4 + Math.random() * 13 : 18 + Math.random() * 20;
+      const inc = remaining > 0 ? 10 + Math.random() * 14 : 24 + Math.random() * 22;
       v = Math.min(cap, Math.round(v + inc));
       setValue(v);
       if (v >= 100 && performance.now() >= minEnd) {
-        timers.push(setTimeout(finish, 380));
+        timers.push(setTimeout(finish, 120));
         return;
       }
-      timers.push(setTimeout(step, 110 + Math.random() * 150));
+      timers.push(setTimeout(step, 60 + Math.random() * 70));
     };
-    timers.push(setTimeout(step, 250));
+    timers.push(setTimeout(step, 120));
 
     return () => {
       cancelled = true;

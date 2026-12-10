@@ -21,7 +21,7 @@ function Deck() {
   const [manual, setManual] = useState(false);
   const busy = useRef(false);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
-  const drag = useRef<{ x0: number; dx: number; id: number } | null>(null);
+  const drag = useRef<{ x0: number; y0: number; dx: number; id: number; axis: "" | "x" | "y" } | null>(null);
   const topIdx = top % n;
 
   const swipe = (dir: 1 | -1) => {
@@ -76,12 +76,20 @@ function Deck() {
     setManual(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     gsap.set(e.currentTarget, { transition: "none" });
-    drag.current = { x0: e.clientX, dx: 0, id: e.pointerId };
+    drag.current = { x0: e.clientX, y0: e.clientY, dx: 0, id: e.pointerId, axis: "" };
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return;
-    const dx = e.clientX - drag.current.x0;
-    drag.current.dx = dx;
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x0;
+    if (!d.axis) {
+      const dy = e.clientY - d.y0;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      // vertical drags belong to the page (they move between chapters), sideways ones to the card
+      d.axis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+    }
+    if (d.axis !== "x") return;
+    d.dx = dx;
     gsap.set(e.currentTarget, { x: dx, rotate: dx * 0.06, "--drag": Math.max(-1, Math.min(1, dx / 120)) });
   };
   const onUp = (e: RPointerEvent<HTMLDivElement>) => {
@@ -105,7 +113,7 @@ function Deck() {
   const aanya = profiles.find((p) => p.mutual)!;
 
   return (
-    <div className="deck-wrap" data-no-swipe>
+    <div className="deck-wrap">
       <div className="deck">
         {profiles.map((p, i) => {
           const pos = (i - topIdx + n) % n;
@@ -219,7 +227,7 @@ function LikesTabs() {
     [p[1], p[3]],
   ];
   return (
-    <div className="likes glass-card" data-no-swipe>
+    <div className="likes glass-card">
       <div className="seg seg-sm" role="tablist" style={{ "--seg-i": tab } as CSSProperties}>
         <span className="seg-thumb" aria-hidden />
         {[d.tabs.sent, d.tabs.received].map((t, i) => (

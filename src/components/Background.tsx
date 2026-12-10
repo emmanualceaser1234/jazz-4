@@ -84,13 +84,13 @@ void main() {
   col = mix(col, uC, clamp(glow, 0.0, 1.0) * 0.58);
 
   // soft light that follows the pointer
-  col += uC * 0.09 * exp(-md * md * 7.0);
+  col = mix(col, uC, 0.22 * exp(-md * md * 7.0));
 
-  // vignette
+  // a very soft vignette: the light theme only needs a hint of depth at the edges
   float v = smoothstep(1.35, 0.2, length((uv - 0.5) * vec2(asp * 0.85, 1.15)));
-  col *= mix(0.5, 1.0, v);
+  col *= mix(0.93, 1.0, v);
 
-  // dithering avoids banding in the dark gradients
+  // dithering avoids banding in the soft gradients
   float d = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   col += (d - 0.5) * (2.5 / 255.0);
   gl_FragColor = vec4(col, 1.0);
@@ -172,8 +172,10 @@ export function Background() {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
+    // The field is soft and low-frequency, so a small buffer upscaled by the browser looks the same.
+    const mobile = window.innerWidth < 820;
     const resize = () => {
-      const scale = window.innerWidth < 820 ? 0.4 : 0.55;
+      const scale = window.innerWidth < 820 ? 0.3 : 0.42;
       canvas.width = Math.max(1, Math.round(window.innerWidth * scale));
       canvas.height = Math.max(1, Math.round(window.innerHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -187,9 +189,20 @@ export function Background() {
     let running = true;
     const start = performance.now();
     let flow = 0;
+    let lastDraw = 0;
+    let lastCurrent = Number.NaN;
 
-    const frame = () => {
+    const frame = (now: number) => {
       if (!running) return;
+      // Full frame rate only while the page is moving on desktop; the slow drift alone looks
+      // identical at 30fps and costs half the GPU time (and battery on phones).
+      const moving = Math.abs(engine.current - lastCurrent) > 0.0005;
+      lastCurrent = engine.current;
+      if (now - lastDraw < (moving && !mobile ? 0 : 32)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = now;
       const cur = Math.max(0, Math.min(CHAPTERS.length - 1, engine.current));
       const i0 = Math.floor(cur);
       const i1 = Math.min(CHAPTERS.length - 1, i0 + 1);

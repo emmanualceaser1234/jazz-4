@@ -25,7 +25,7 @@ function MapCard({ visible }: { visible: boolean }) {
       <svg className="map-svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden>
         <defs>
           <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+            <path d="M28 0H0V28" fill="none" stroke="rgba(22,18,31,0.06)" strokeWidth="1" />
           </pattern>
         </defs>
         <rect width="600" height="440" fill="url(#grid)" />
@@ -94,7 +94,7 @@ export function Nearby() {
           <p className="body" data-anim="up" data-d="0.05">
             {n.body}
           </p>
-          <div className="glass-card vis-card" data-anim="up" data-d="0.1" data-no-swipe>
+          <div className="glass-card vis-card" data-anim="up" data-d="0.1">
             <div className="vis-row">
               <span className="vis-ic">
                 <IconEye />

@@ -1,30 +1,57 @@
 /* ============ tokens ============ */
 :root {
-  --ink: #0b0810;
-  --paper: #f7f0e8;
-  --paper-2: rgba(247, 240, 232, 0.74);
-  --muted: rgba(247, 240, 232, 0.55);
-  --line: rgba(255, 255, 255, 0.12);
-  --accent: #ff7aa2;
-  --hud-accent: #ff7aa2;
-  --maya-a: #b69cff;
-  --maya-b: #ff8fd0;
-  --maya-c: #7fe3ff;
+  /* Light theme: --paper is the ink colour, --ink the light surface (names kept from the dark original). */
+  --ink: #fdfbf8;
+  --paper: #16121f;
+  --paper-2: rgba(22, 18, 31, 0.72);
+  --muted: rgba(22, 18, 31, 0.5);
+  --fg: 22 18 31;
+  --line: rgb(var(--fg) / 0.1);
+  --wash: rgb(255 255 255 / 0.66);
+  --wash-2: rgb(255 255 255 / 0.92);
+  --glass-bg: rgb(255 255 255 / 0.68);
+  --glass-line: rgb(var(--fg) / 0.08);
+  --glass-shadow: 0 10px 30px -10px rgb(50 30 90 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --accent: #e0007a;
+  --hud-accent: #e0007a;
+  /* Maya's orb: process cyan, magenta and yellow */
+  --maya-a: #8f6bff;
+  --maya-b: #ff4fb4;
+  --maya-c: #2cc6ff;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --pad-top: clamp(86px, 11vh, 116px);
   --pad-bottom: clamp(78px, 10vh, 108px);
   --pad-x: clamp(20px, 5vw, 84px);
   --radius: 22px;
-  --mx: 0;
-  --my: 0;
   --f-mono: var(--font-mono), var(--font-ar), ui-monospace, monospace;
 }
 
-@property --orb-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+/* Chapters off screen are inert: keep their CSS loops paused so they cost nothing. */
+.chapter[inert] *,
+.chapter[inert] *::before,
+.chapter[inert] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Dark surfaces inside the light theme: phones and photo cards keep their dark look. */
+.phone,
+.pcard,
+.dcard,
+.match,
+.persona-back {
+  --ink: #0b0810;
+  --paper: #f7f0e8;
+  --paper-2: rgba(247, 240, 232, 0.74);
+  --muted: rgba(247, 240, 232, 0.55);
+  --fg: 255 255 255;
+  --line: rgb(255 255 255 / 0.12);
+  --wash: rgb(255 255 255 / 0.06);
+  --wash-2: rgb(255 255 255 / 0.12);
+  --glass-bg: rgb(12 9 18 / 0.6);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-shadow: 0 8px 28px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: var(--paper);
 }
 
 /* ============ base ============ */
@@ -40,7 +67,7 @@ body {
 }
 html {
   -webkit-text-size-adjust: 100%;
-  color-scheme: dark;
+  color-scheme: light;
 }
 body {
   overflow: hidden;
@@ -103,7 +130,7 @@ svg {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse 130% 100% at 50% 125%, var(--bg-c, #ff5c8a) 0%, var(--bg-b, #3d1033) 42%, var(--bg-a, #12081a) 82%);
+  background: radial-gradient(ellipse 130% 100% at 50% 125%, var(--bg-c, #8fdcff) 0%, var(--bg-b, #ffd3e8) 42%, var(--bg-a, #fdf7f3) 82%);
 }
 .bg-canvas {
   position: fixed;
@@ -118,8 +145,8 @@ svg {
   inset: -50%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.075;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 0 0.12  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 0.9s steps(5) infinite;
 }
 @keyframes grain {
@@ -245,15 +272,16 @@ svg {
 }
 .wi {
   display: inline-block;
-  will-change: transform;
 }
 .w .em {
   font-style: italic;
-  background: linear-gradient(100deg, var(--accent) 5%, color-mix(in srgb, var(--accent) 35%, #fff) 95%);
+  background: linear-gradient(100deg, var(--accent) 10%, color-mix(in srgb, var(--accent) 62%, #2b0f5c) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-inline-end: 0.05em;
+  /* room for the italic overhang inside the text clip, without pushing punctuation away */
+  padding-inline-end: 0.08em;
+  margin-inline-end: -0.08em;
 }
 [dir="rtl"] .w .em {
   font-style: normal;
@@ -314,7 +342,7 @@ svg {
   color: var(--muted);
   padding: 5px 10px;
   border-radius: 99px;
-  border: 1px dashed rgba(255, 255, 255, 0.24);
+  border: 1px dashed rgb(var(--fg) / 0.24);
   white-space: nowrap;
 }
 [dir="rtl"] .demo-tag {
@@ -330,13 +358,13 @@ svg {
   font-size: 12.5px;
   padding: 7px 12px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--wash);
   border: 1px solid var(--line);
   color: var(--paper-2);
   transition: background 0.3s, border-color 0.3s;
 }
 .chip:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--wash-2);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .hint {
@@ -360,19 +388,15 @@ svg {
 
 /* ============ glass ============ */
 .glass {
-  background: rgba(12, 9, 18, 0.45);
-  -webkit-backdrop-filter: saturate(140%) blur(16px);
-  backdrop-filter: saturate(140%) blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
 }
 .glass-card {
-  background: rgba(14, 10, 22, 0.5);
-  -webkit-backdrop-filter: saturate(140%) blur(18px);
-  backdrop-filter: saturate(140%) blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid var(--glass-line);
   border-radius: var(--radius);
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px -24px rgb(50 30 90 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 
 /* ============ buttons ============ */
@@ -404,10 +428,8 @@ svg {
   box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 .btn[data-variant="ghost"] {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: var(--wash);
+  border: 1px solid rgb(var(--fg) / 0.14);
 }
 .btn-fill {
   position: absolute;
@@ -527,7 +549,7 @@ svg {
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   padding: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--wash);
   border: 1px solid var(--line);
   isolation: isolate;
 }
@@ -569,7 +591,7 @@ svg {
   width: calc((100% - 8px) / var(--n));
   border-radius: 99px;
   background: var(--paper);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 14px rgb(var(--fg) / 0.22);
   transform: translateX(calc(var(--seg-i) * 100%));
   transition: transform 0.55s var(--ease-out);
 }
@@ -588,7 +610,7 @@ svg {
   height: 28px;
   border-radius: 99px;
   flex: none;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgb(var(--fg) / 0.16);
   transition: background 0.35s;
 }
 .switch-knob {
@@ -599,7 +621,7 @@ svg {
   height: 22px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 6px rgb(22 18 31 / 0.3);
   transition: transform 0.5s var(--ease-out), scale 0.2s;
 }
 .switch[aria-checked="true"] {
@@ -635,10 +657,8 @@ svg {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgb(var(--fg) / 0.12);
+  background: var(--wash-2);
   transition: transform 0.45s var(--ease-out), background 0.3s, box-shadow 0.3s;
 }
 .round-btn svg {
@@ -652,12 +672,12 @@ svg {
   transform: scale(0.94);
 }
 .round-btn.pass:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: #fff;
   transform: scale(1.12) rotate(-10deg);
 }
 .round-btn.like {
   background: var(--accent);
-  color: #22070f;
+  color: #fff;
   border-color: transparent;
   box-shadow: 0 12px 30px -8px var(--accent);
 }
@@ -697,7 +717,7 @@ svg {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: conic-gradient(from var(--orb-a), var(--maya-a), var(--maya-b), #ffe4b8, var(--maya-c), var(--maya-a));
+  background: conic-gradient(var(--maya-a), var(--maya-b), #ffe4b8, var(--maya-c), var(--maya-a));
   box-shadow: 0 0 calc(var(--s) * 0.45) color-mix(in srgb, var(--maya-a) 65%, transparent),
     inset 0 0 calc(var(--s) * 0.22) rgba(255, 255, 255, 0.6);
   animation: orb-spin 7s linear infinite, orb-breathe 4.2s ease-in-out infinite;
@@ -708,6 +728,8 @@ svg {
   inset: 10%;
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 46%);
+  /* counter-rotates so the highlight stays put while the colours turn */
+  animation: orb-spin 7s linear infinite reverse;
 }
 .orb::after {
   content: "";
@@ -720,12 +742,16 @@ svg {
 .orb.is-talking {
   animation: orb-spin 2.4s linear infinite, orb-breathe 1.4s ease-in-out infinite;
 }
+.orb.is-talking::before {
+  animation-duration: 2.4s;
+}
 .orb.is-talking::after {
   animation: orb-ring 1.4s var(--ease-out) infinite;
 }
+/* the orb turns on the compositor (rotate), not by repainting its gradient every frame */
 @keyframes orb-spin {
   to {
-    --orb-a: 360deg;
+    rotate: 360deg;
   }
 }
 @keyframes orb-breathe {
@@ -758,7 +784,7 @@ svg {
   border-radius: calc(var(--ph) * 0.075);
   padding: calc(var(--ph) * 0.012);
   background: linear-gradient(150deg, #3a3541, #0e0c12 32%, #1b1820 70%, #403a48);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 60px 120px -40px rgba(0, 0, 0, 0.85),
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.6), 0 60px 120px -40px rgb(40 24 70 / 0.45),
     0 40px 90px -50px var(--accent);
 }
 .phone::after {
@@ -830,7 +856,7 @@ svg {
   align-items: center;
   gap: 3cqw;
   padding: 2.6cqw 5cqw 3.6cqw;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgb(var(--fg) / 0.07);
 }
 .chat-back svg {
   width: 5cqw;
@@ -889,7 +915,7 @@ svg {
   font-size: 3.1cqw;
   padding: 1.6cqw 3.4cqw;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--fg) / 0.06);
   color: var(--paper-2);
 }
 .sys-hearts {
@@ -902,7 +928,7 @@ svg {
   border-end-start-radius: 1.2cqw;
   font-size: 3.8cqw;
   line-height: 1.38;
-  background: rgba(255, 255, 255, 0.09);
+  background: rgb(var(--fg) / 0.09);
   align-self: flex-start;
   opacity: 0;
   transform: translateY(12px) scale(0.94);
@@ -912,7 +938,7 @@ svg {
 .bubble.me {
   align-self: flex-end;
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #ff7aa2));
-  color: #170b1c;
+  color: #fff;
   border-end-start-radius: 4.6cqw;
   border-end-end-radius: 1.2cqw;
   transform-origin: bottom right;
@@ -931,8 +957,8 @@ svg {
   padding: 1.6cqw;
   padding-inline-start: 4cqw;
   border-radius: 6cqw;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--fg) / 0.06);
+  border: 1px solid rgb(var(--fg) / 0.08);
   font-size: 3.6cqw;
   color: var(--muted);
   transition: border-color 0.4s, background 0.4s;
@@ -960,7 +986,7 @@ svg {
   flex: none;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgb(var(--fg) / 0.1);
   transition: background 0.3s, color 0.3s, transform 0.3s;
 }
 .chat-send svg {
@@ -969,7 +995,7 @@ svg {
 }
 .chat-input.is-ready .chat-send {
   background: var(--accent);
-  color: var(--ink);
+  color: #fff;
   animation: pulse 1.4s ease-in-out infinite;
 }
 .chat-send:not(:disabled):hover {
@@ -986,7 +1012,7 @@ svg {
   height: 0;
   padding: 0 3.6cqw;
   border-radius: 4.5cqw;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--fg) / 0.08);
   opacity: 0;
   overflow: hidden;
   flex: none;
@@ -1059,9 +1085,7 @@ svg {
 .tilt:hover::after {
   opacity: 1;
 }
-.par {
-  translate: calc(var(--mx) * var(--depth, 12) * 1px) calc(var(--my) * var(--depth, 12) * 1px);
-}
+/* .par layers get their `translate` from Experience, only in the chapter on screen */
 .bob {
   animation: bob var(--bob, 6s) ease-in-out infinite;
   animation-delay: var(--bob-delay, 0s);
@@ -1134,7 +1158,7 @@ svg {
   height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgb(var(--fg) / 0.55);
   transition: width 0.5s var(--ease-out), height 0.5s var(--ease-out), background 0.35s, border-color 0.35s, opacity 0.3s, scale 0.3s;
 }
 .cursor-in .cursor-dot,
@@ -1144,8 +1168,8 @@ svg {
 .cursor-ring.is-hover {
   width: 66px;
   height: 66px;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.85);
+  background: rgb(var(--fg) / 0.08);
+  border-color: rgb(var(--fg) / 0.85);
 }
 .cursor-ring.is-label {
   width: 86px;
@@ -1182,7 +1206,7 @@ svg {
   z-index: 200;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse 120% 90% at 50% 125%, #4a1438 0%, #170a20 52%, #0b0810 100%);
+  background: radial-gradient(ellipse 120% 90% at 50% 125%, #ffc6e3 0%, #fdf1f7 52%, #fdfbf8 100%);
   clip-path: inset(0% 0% 0% 0%);
 }
 .ld-center {
@@ -1250,7 +1274,7 @@ svg {
 .ld-bar {
   width: 120px;
   height: 1px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgb(var(--fg) / 0.16);
 }
 .ld-bar i {
   display: block;
@@ -1291,7 +1315,7 @@ svg {
   gap: 18px;
   visibility: hidden;
   clip-path: inset(100% 0% 0% 0%);
-  background: radial-gradient(ellipse 120% 90% at 50% 125%, #2a1670 0%, #120a22 55%, #0b0810 100%);
+  background: radial-gradient(ellipse 120% 90% at 50% 125%, #a3e4ff 0%, #eef9fe 55%, #fdfbf8 100%);
   font: 500 13px var(--f-mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;

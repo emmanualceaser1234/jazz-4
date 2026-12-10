@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono, Caveat, IBM_Plex_Sans_Arabic, Amiri, Aref_Ruqaa } from "next/font/google";
+import { SITE_URL, pageMetadata } from "@/content/seo";
 import "./globals.css";
 import "./hud.css";
 import "./chapters.css";
@@ -13,18 +14,16 @@ const arDisplay = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable:
 const arHand = Aref_Ruqaa({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-ar-hand", preload: false });
 
 export const metadata: Metadata = {
-  title: "Jazz · Dating for adults, with Maya to help you say hello",
-  description:
-    "Jazz is an 18+ dating app. Discover people nearby, match when you both like each other, chat and make plans, with Maya to help you start the conversation.",
-  openGraph: {
-    title: "Jazz · Dating for adults",
-    description: "Discover people nearby, match when you both like each other, and start a conversation. Maya can help with the first message.",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  applicationName: "Jazz",
+  // English defaults; each page (/ and /ar) sets its own title, description, canonical and hreflang
+  ...pageMetadata("en"),
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0810",
+  themeColor: "#fdf7f3",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

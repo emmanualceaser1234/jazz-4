@@ -148,7 +148,8 @@ export function Hud({ ready }: { ready: boolean }) {
   const isEnd = index === CHAPTER_COUNT - 1;
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--hud-accent", CHAPTERS[index].accent);
+    // scoped to the HUD and cursor: a variable on <html> would restyle the whole page
+    document.querySelectorAll<HTMLElement>(".hud, .cursor-ring").forEach((el) => el.style.setProperty("--hud-accent", CHAPTERS[index].accent));
   }, [index]);
 
   return (

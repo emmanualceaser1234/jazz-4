@@ -92,7 +92,7 @@ function ChatInner() {
         </div>
 
         <div className="visual" data-anim="visual">
-          <div className="chat-wrap" data-no-swipe>
+          <div className="chat-wrap">
             <Phone className="chat-phone">
               <div className="chat-head">
                 <Portrait who="a" className="chat-avatar" />
